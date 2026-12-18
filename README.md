@@ -14,9 +14,19 @@ one-tap talk, hang up, a gate button and a log of the last visitors.
 
 ## Install
 
-HACS: add this repository as a custom repository (category **Dashboard**), install, reload the
-browser. Manual: copy `videophone-card.js` to `/config/www/` and add `/local/videophone-card.js` as
-a dashboard resource (type JavaScript module).
+**Home Assistant Marketplace** (Home Assistant 2026.11+, it replaced HACS): open
+**Settings → Marketplace**, add this repository from its link
+(`https://github.com/piwaneczko/hikconnect-videophone-card`; this needs a connected GitHub account),
+install the card and reload the browser. The Marketplace copies the file to
+`www/community/hikconnect-videophone-card/` and adds the dashboard resource
+`/local/community/hikconnect-videophone-card/videophone-card.js`. If your resources are managed in
+YAML, add that resource yourself.
+
+**HACS** (older Home Assistant): add this repository as a custom repository, category
+**Dashboard**, then install and reload the browser.
+
+**Manual:** copy `videophone-card.js` to `/config/www/` and add `/local/videophone-card.js` as a
+dashboard resource (type JavaScript module).
 
 ## Configuration
 

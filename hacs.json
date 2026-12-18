@@ -1,5 +1,6 @@
 {
   "name": "Hik-Connect Videophone Card",
   "filename": "videophone-card.js",
+  "homeassistant": "2026.11.0",
   "render_readme": true
 }
