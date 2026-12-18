@@ -168,6 +168,12 @@ Notes:
   because the phone downloads the picture before it shows the notification and the door station
   needs a few seconds for a snapshot.
 
+## Ending a talk
+
+Ending a talk also sends a hang up. A door station may refuse it (`invalidOperation`) while the
+talk runs, because the call ends by itself when the talk closes. The card does not show that as an
+error.
+
 ## Limitations
 
 The card uses internal elements of the Home Assistant frontend (`ha-web-rtc-player`,

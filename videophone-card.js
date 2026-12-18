@@ -444,11 +444,12 @@ class VideophoneCard extends HTMLElement {
       this._setMessage(this._t("micError") + (err && err.message ? err.message : err));
     }
     this._update();
-    // ending the talk must also end the call, else the door station stays busy
-    if (ending) await this._onHangup();
+    // ending the talk must also end the call, else the door station stays busy; the device may
+    // refuse the hang up of a talk (it ends by itself when the talk closes), that is no error
+    if (ending) await this._onHangup({ quiet: true });
   }
 
-  async _onHangup() {
+  async _onHangup({ quiet = false } = {}) {
     // hide the buttons at once, the call status sensor is polled every ~3 s
     this._endingUntil = Date.now() + 6000;
     this._update();
@@ -456,6 +457,7 @@ class VideophoneCard extends HTMLElement {
     try {
       await this._hass.callService("button", "press", { entity_id: this._config.hangup });
     } catch (err) {
+      if (quiet) return; // the buttons stay hidden until the call ends by itself
       this._endingUntil = 0;
       this._setMessage(this._t("hangupFailed") + err.message);
     }
